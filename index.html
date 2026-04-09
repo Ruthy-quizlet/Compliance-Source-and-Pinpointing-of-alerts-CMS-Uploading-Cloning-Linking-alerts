@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Introduction to the Compliance Source and Pinpointing of alerts + CMS Uploading/Cloning/Linking alerts Quiz</title>
+<style>
+body {
+font-family: Arial, sans-serif;
+max-width: 800px;
+margin: 0 auto;
+padding: 20px;
+line-height: 1.6;
+background-color: #f5f5f5;
+}
+.container {
+background-color: white;
+border-radius: 10px;
+padding: 20px;
+box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+.quiz-container {
+background-color: white;
+border-radius: 10px;
+padding: 20px;
+margin-bottom: 20px;
+box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.welcome-screen, .name-screen, .completion-screen {
+text-align: center;
+padding: 40px 20px;
+}
+.question {
+font-weight: bold;
+margin-bottom: 15px;
+}
+.options {
+margin-bottom: 15px;
+}
+.option {
+display: block;
+margin: 10px 0;
+padding: 10px;
+background-color: #fff;
+border: 1px solid #ddd;
+border-radius: 5px;
+cursor: pointer;
+transition: background-color 0.3s;
+}
+.option:hover {
+background-color: #f0f0f0;
+}
+.selected {
+background-color: #e0e0ff;
+border-color: #b0b0ff;
+}
+.btn {
+padding: 10px 15px;
+background-color: #4CAF50;
+color: white;
+border: none;
+border-radius: 5px;
+cursor: pointer;
+font-size: 16px;
+margin-right: 10px;
+transition: background-color 0.3s;
+}
+.btn:hover {
+background-color: #45a049;
+}
+.btn:disabled {
+background-color: #cccccc;
+cursor: not-allowed;
+}
+.btn.skip {
+background-color: #ff9800;
+}
+.btn.skip:hover {
+background-color: #e68a00;
+}
+.btn.restart {
+background-color: #f44336;
+}
+.btn.restart:hover {
+background-color: #d32f2f;
+}
+.btn.download {
+background-color: #2196F3;
+margin-top: 20px;
+}
+.btn.download:hover {
+background-color: #0b7dda;
+}
+.progress {
+margin-bottom: 20px;
+background-color: #e0e0e0;
+border-radius: 5px;
+height: 10px;
+overflow: hidden;
+}
+.progress-bar {
+height: 100%;
+background-color: #4CAF50;
+transition: width 0.3s ease;
+}
+.feedback {
+margin: 15px 0;
+padding: 10px;
+border-radius: 5px;
+}
+.success {
+background-color: #d4edda;
+color: #155724;
+}
+.error {
+background-color: #f8d7da;
+color: #721c24;
+}
+.warning {
+background-color: #fff3cd;
+color: #856404;
+}
+.quiz-title {
+color: #333;
+border-bottom: 2px solid #4CAF50;
+padding-bottom: 5px;
+margin-bottom: 20px;
+}
+.score-display {
+font-weight: bold;
+margin: 10px 0;
+font-size: 18px;
+}
+.button-container {
+margin-top: 20px;
+display: flex;
+justify-content: space-between;
+}
+.name-input {
+width: 100%;
+padding: 10px;
+margin: 20px 0;
+border: 1px solid #ddd;
+border-radius: 5px;
+font-size: 16px;
+}
+.results-container {
+margin-top: 20px;
+border: 1px solid #ddd;
+border-radius: 5px;
+padding: 15px;
+background-color: #f9f9f9;
+}
+.result-item {
+margin-bottom: 10px;
+padding-bottom: 10px;
+border-bottom: 1px solid #eee;
+}
+.certificate {
+border: 5px solid #4CAF50;
+padding: 20px;
+margin-top: 20px;
+text-align: center;
+background-color: #f9f9f9;
+}
+.certificate h2 {
+color: #4CAF50;
+}
+.hidden {
+display: none;
+}
+.question-counter {
+font-size: 14px;
+color: #666;
+margin-bottom: 15px;
+}
+.perfect-score {
+color: #155724;
+font-size: 24px;
+margin-bottom: 20px;
+}
+.incomplete-score {
+color: #721c24;
+font-size: 18px;
+margin-bottom: 20px;
+}
+.quiz-results {
+text-align: left;
+margin-top: 20px;
+max-height: 400px;
+overflow-y: auto;
+border: 1px solid #ddd;
+padding: 15px;
+background-color: #f9f9f9;
+}
+.attempts-info {
+margin: 15px 0;
+padding: 10px;
+background-color: #e8f4f8;
+border-radius: 5px;
+text-align: left;
+}
+.incorrect-answers {
+color: #721c24;
+background-color: #f8d7da;
+padding: 10px;
+border-radius: 5px;
+margin-top: 10px;
+text-align: left;
+}
+.attempt-history {
+margin-top: 20px;
+text-align: left;
+}
+.attempt-item {
+margin-bottom: 10px;
+padding: 10px;
+background-color: #f0f0f0;
+border-radius: 5px;
+}
+.download-section {
+margin-top: 20px;
+text-align: center;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<!-- Welcome Screen -->
+<div id="welcome-screen" class="welcome-screen">
+<h1>Introduction to the "Compliance Source and Pinpointing of alerts + CMS Uploading/Cloning/Linking alerts Quiz"</h1>
+<p>Welcome to the quiz.</p>
+<p>This quiz contains 15 questions about compliance sources, pinpointing, and CMS uploading/cloning/linking alerts.</p>
+<p><strong>You must answer all 15 questions correctly (15/15) to complete the quiz successfully.</strong></p>
+<p>You can skip questions and return to them later, but you must get every question right to pass.</p>
+<button id="start-btn" class="btn">I'm Ready to Start</button>
+</div>
+
+<!-- Name Input Screen -->
+<div id="name-screen" class="name-screen hidden">
+<h1>Enter Your Name</h1>
+<p>Please enter your full name to begin the quiz:</p>
+<input type="text" id="user-name" class="name-input" placeholder="Your Full Name">
+<button id="submit-name-btn" class="btn">Start Quiz</button>
+</div>
+
+<!-- Quiz Container -->
+<div id="quiz-section" class="hidden">
+<div class="progress">
+<div id="progress-bar" class="progress-bar" style="width: 0%"></div>
+</div>
+<h2 class="quiz-title">Introduction to the "Compliance Source and Pinpointing of alerts + CMS Uploading/Cloning/Linking alerts Quiz"</h2>
+<div class="question-counter">Question <span id="question-number">1</span> of <span id="total-questions">15</span></div>
+<div class="score-display">Correct Answers: <span id="correct-count">0</span>/<span id="total-correct">15</span></div>
+<div id="feedback" class="feedback"></div>
+<div class="quiz-container" id="quiz-container">
+<div class="question" id="question"></div>
+<div class="options" id="options"></div>
+<div class="button-container">
+<button class="btn" id="submit-btn">Submit Answer</button>
+<button class="btn skip" id="skip-btn">Skip Question</button>
+</div>
+</div>
+</div>
+
+<!-- Completion Screen -->
+<div id="completion-screen" class="completion-screen hidden">
+<h1>Quiz Completed!</h1>
+<div id="completion-message"></div>
+<div id="certificate-section" class="hidden">
+<div class="certificate">
+<h2>Certificate of Completion</h2>
+<p>This certifies that</p>
+<h3 id="certificate-name"></h3>
+<p>has successfully completed the quiz</p>
+<p>with a perfect score of 15/15</p>
+<p>Date: <span id="completion-date"></span></p>
+</div>
+<div id="attempts-info" class="attempts-info"></div>
+<div id="quiz-results" class="quiz-results"></div>
+<div class="download-section">
+<button id="download-report-btn" class="btn download">Download Complete Quiz Report</button>
+</div>
+</div>
+<button class="btn restart" id="restart-quiz-btn">Start New Quiz</button>
+</div>
+</div>
+
+<script>
+// Quiz data structure
+const quizQuestions = [
+{
+question: "When creating an alert with multiple compliance sources, which should be listed first?",
+options: [
+"The most recent compliance source",
+"The subject of the alert",
+"The compliance source in alphabetical order",
+"The Commonwealth compliance source"
+],
+correctAnswer: 1
+},
+{
+question: "When citing the Health Legislation Amendment (Improved Medicare Integrity and Other Measures) Act 2025 (Cth) with sections 21, 22, and 23 being amended, the correct pinpoint reference is:",
+options: [
+"Health Legislation Amendment (Improved Medicare Integrity and Other Measures) Act 2025 (Cth) ss 21-23",
+"Health Legislation Amendment (Improved Medicare Integrity and Other Measures) Act 2025 (Cth) ss 21, 22, 23",
+"Health Legislation Amendment (Improved Medicare Integrity and Other Measures) Act 2025 (Cth) ss 21–23",
+"Health Legislation Amendment (Improved Medicare Integrity and Other Measures) Act 2025 (Cth) ss 21 to 23"
+],
+correctAnswer: 2
+},
+{
+question: "When citing sections 9, 9A, 10, and 11 of the Health Legislation Amendment (Improved Medicare Integrity and Other Measures) Act 2025 (Cth), the correct format is:",
+options: [
+"Health Legislation Amendment (Improved Medicare Integrity and Other Measures) Act 2025 (Cth) ss 9–11",
+"Health Legislation Amendment (Improved Medicare Integrity and Other Measures) Act 2025 (Cth) ss 9, 9A, 10, 11",
+"Health Legislation Amendment (Improved Medicare Integrity and Other Measures) Act 2025 (Cth) ss 9–19A–10–11",
+"Health Legislation Amendment (Improved Medicare Integrity and Other Measures) Act 2025 (Cth) ss 9, 9A–11"
+],
+correctAnswer: 1
+},
+{
+question: "For Queensland legislation, the URL should contain:",
+options: [
+"latest",
+"current",
+"inforce",
+"active"
+],
+correctAnswer: 1
+},
+{
+question: "When pinpointing provisions, you should:",
+options: [
+"Include subsections and sub-regulations",
+"Only reference sections/regs/paras",
+"Include all levels of the provision hierarchy",
+"Only reference chapters and parts"
+],
+correctAnswer: 1
+},
+{
+question: "For provisions that are being repealed in their entirety, you should:",
+options: [
+"Pinpoint them with a special notation",
+"Not pinpoint them at all",
+"Pinpoint them with an asterisk",
+"Pinpoint them with a footnote"
+],
+correctAnswer: 1
+},
+{
+question: "For an instrument with staggered commencement dates, you should pinpoint:",
+options: [
+"All sections that will eventually be amended",
+"Only sections amended by currently commencing provisions",
+"All sections regardless of commencement date",
+"No sections until all provisions have commenced"
+],
+correctAnswer: 1
+},
+{
+question: "While using Anthropic to draft an alert, you notice it has included information that doesn't appear in the source material. What should you do?",
+options: [
+"Include the information as it enhances the alert",
+"Use a follow-up prompt to check for hallucinations",
+"Reduce the temperature setting and try again",
+"Manually remove the information without checking"
+],
+correctAnswer: 1
+},
+{
+question: "You are drafting an alert for legislation that affects the Financial Reports - Accounting and Auditing module. When linking the alert to obligations, what rule should you follow?",
+options: [
+"Link to all potentially relevant obligations",
+"Link to the most important obligation only",
+"Link to 1 core and 1 sub-obligation",
+"Link to all core obligations but no sub-obligations"
+],
+correctAnswer: 2
+},
+{
+question: "You're reviewing a draft alert for the \"Environmental Protection (Waste Management) Amendment Regulation 2024 (Qld)\" and notice that Anthropic has included the phrase \"organisations should consider implementing\" in the impact section. What is the issue with this phrasing?",
+options: [
+"The word \"organisations\" should be capitalized",
+"Impact sections should state what organisations must do, not what they should consider",
+"Queensland-specific terminology should be used instead",
+"The phrase is too vague and needs specific examples"
+],
+correctAnswer: 1
+},
+{
+question: "Based on the process flow diagram, what is the correct sequence after uploading a draft in the CMS Platform?",
+options: [
+"Open CMS Platform → Click Create → Fill out details → Select module → Select topic → Generate AI Insights → Save alert draft",
+"Open CMS Platform → Click Create → Fill out details → Select module → Select topic → Select core & sub obligations → Populate description → Populate compliance source → Populate impact on obligations → Click Create → Generate AI Insights → Save alert draft",
+"Open CMS Platform → Generate AI Insights → Click Create → Fill out details → Select topic → Save alert draft",
+"Open CMS Platform → Click Create → Select module → Populate compliance source → Generate AI Insights → Click Create → Save alert draft"
+],
+correctAnswer: 1
+},
+{
+question: "Based on the complete process flow, what is the correct sequence for handling an alert after drafting?",
+options: [
+"Make Compliance source → Upload to the CMS Platform+ → Link → Clone → Get Asset ID → Send email → Update tracker",
+"Upload to the CMS Platform → Make Compliance source → Link → Clone → Get Asset ID → Send email → Update tracker",
+"Make Compliance source → CMS Platform → Get Asset ID → Link → Clone → Send email → Update tracker",
+"Upload to Sharepoint → Make Compliance source → Upload to CMS Platform → Link → Clone → Get Asset ID → Send email"
+],
+correctAnswer: 0
+},
+{
+question: "What is the decision point that determines whether pinpointing is required?",
+options: [
+"Whether it's an Action Required alert and there are amended legislation",
+"Whether it's an FYI alert",
+"Whether it has a staggered commencement date",
+"Whether it's a consultation alert"
+],
+correctAnswer: 0
+},
+{
+question: "What determines whether you should clone the alert to other affected modules?",
+options: [
+"Whether it's an Action Required alert",
+"Whether there are other affected modules",
+"Whether it has a staggered commencement date",
+"Whether it's a consultation alert"
+],
+correctAnswer: 1
+},
+{
+question: "What is the final step in the alerting process?",
+options: [
+"Send an email to the BU for review and publishing",
+"Update the Alerts tracker under Columns H, J, K, L, and M",
+"Get the Asset ID of your alert uploaded to the CMS Platform",
+"Insert the alert in the \"Alerts to be archived\" page for consultation alerts"
+],
+correctAnswer: 1
+}
+];
+
+const TOTAL_QUESTIONS = quizQuestions.length;
+
+// Quiz state
+let userName = "";
+let currentQuestionIndex = 0;
+let selectedOption = null;
+let correctAnswers = new Set();
+let answeredQuestions = new Set();
+let questionOrder = [];
+let userAnswers = [];
+let attemptCount = 1;
+let attemptHistory = [];
+let currentAttemptAnswers = [];
+let allAttemptsDetails = [];
+let currentAttemptDetails = {};
+
+// DOM elements
+const welcomeScreen = document.getElementById('welcome-screen');
+const nameScreen = document.getElementById('name-screen');
+const quizSection = document.getElementById('quiz-section');
+const completionScreen = document.getElementById('completion-screen');
+
+const questionElement = document.getElementById('question');
+const optionsElement = document.getElementById('options');
+const submitButton = document.getElementById('submit-btn');
+const skipButton = document.getElementById('skip-btn');
+const feedbackElement = document.getElementById('feedback');
+const questionNumberElement = document.getElementById('question-number');
+const correctCountElement = document.getElementById('correct-count');
+const progressBar = document.getElementById('progress-bar');
+const totalQuestionsElement = document.getElementById('total-questions');
+const totalCorrectElement = document.getElementById('total-correct');
+
+const startButton = document.getElementById('start-btn');
+const submitNameButton = document.getElementById('submit-name-btn');
+const userNameInput = document.getElementById('user-name');
+const completionMessageElement = document.getElementById('completion-message');
+const certificateSectionElement = document.getElementById('certificate-section');
+const certificateNameElement = document.getElementById('certificate-name');
+const completionDateElement = document.getElementById('completion-date');
+const restartQuizButton = document.getElementById('restart-quiz-btn');
+const quizResultsElement = document.getElementById('quiz-results');
+const attemptsInfoElement = document.getElementById('attempts-info');
+const downloadReportButton = document.getElementById('download-report-btn');
+
+// Fisher-Yates shuffle algorithm
+function shuffleArray(array) {
+for (let i = array.length - 1; i > 0; i--) {
+const j = Math.floor(Math.random() * (i + 1));
+[array[i], array[j]] = [array[j], array[i]];
+}
+return array;
+}
+
+// Initialize the quiz
+function initQuiz() {
+questionOrder = Array.from({length: TOTAL_QUESTIONS}, (_, i) => i);
+
+if (attemptCount > 1) {
+const questionNumberMapping = questionOrder.map((_, index) => index);
+shuffleArray(questionOrder);
+
+for (let i = 0; i < questionOrder.length; i++) {
+const questionIndex = questionOrder[i];
+quizQuestions[questionIndex].displayNumber = questionNumberMapping[i] + 1;
+}
+} else {
+for (let i = 0; i < quizQuestions.length; i++) {
+quizQuestions[i].displayNumber = i + 1;
+}
+}
+
+totalQuestionsElement.textContent = TOTAL_QUESTIONS;
+totalCorrectElement.textContent = TOTAL_QUESTIONS;
+
+// Event listeners
+startButton.addEventListener('click', showNameScreen);
+submitNameButton.addEventListener('click', startQuiz);
+submitButton.addEventListener('click', checkAnswer);
+skipButton.addEventListener('click', skipQuestion);
+restartQuizButton.addEventListener('click', restartQuiz);
+downloadReportButton.addEventListener('click', downloadQuizReport);
+
+// Allow Enter key in name input
+userNameInput.addEventListener('keypress', function(e) {
+if (e.key === 'Enter') {
+startQuiz();
+}
+});
+}
+
+// Show name input screen
+function showNameScreen() {
+welcomeScreen.classList.add('hidden');
+nameScreen.classList.remove('hidden');
+userNameInput.focus();
+}
+
+// Start the quiz
+function startQuiz() {
+userName = userNameInput.value.trim();
+
+if (!userName) {
+alert("Please enter your name to continue.");
+return;
+}
+
+nameScreen.classList.add('hidden');
+quizSection.classList.remove('hidden');
+
+currentQuestionIndex = 0;
+userAnswers = Array(TOTAL_QUESTIONS).fill(null);
+currentAttemptAnswers = Array(TOTAL_QUESTIONS).fill(null);
+
+const startTime = new Date();
+
+currentAttemptDetails = {
+attemptNumber: attemptCount,
+startTime: startTime,
+endTime: null,
+answers: [],
+score: 0
+};
+
+loadQuestion();
+}
+
+// Load a question
+function loadQuestion() {
+feedbackElement.innerHTML = '';
+feedbackElement.className = 'feedback';
+
+if (currentQuestionIndex >= questionOrder.length) {
+if (correctAnswers.size >= TOTAL_QUESTIONS) {
+saveCurrentAttempt();
+showCompletionScreen(true);
+return;
+} else if (answeredQuestions.size >= TOTAL_QUESTIONS) {
+saveCurrentAttempt();
+showCompletionScreen(false);
+return;
+} else {
+for (let i = 0; i < questionOrder.length; i++) {
+if (!answeredQuestions.has(questionOrder[i])) {
+currentQuestionIndex = i;
+break;
+}
+}
+}
+}
+
+let questionIndex = questionOrder[currentQuestionIndex];
+let questionData = quizQuestions[questionIndex];
+
+questionElement.textContent = questionData.question;
+questionNumberElement.textContent = questionData.displayNumber || (questionIndex + 1);
+
+optionsElement.innerHTML = '';
+
+questionData.options.forEach((option, index) => {
+const optionElement = document.createElement('div');
+optionElement.className = 'option';
+optionElement.textContent = option;
+optionElement.dataset.index = index;
+optionElement.addEventListener('click', selectOption);
+optionsElement.appendChild(optionElement);
+
+if (userAnswers[questionIndex] === index) {
+optionElement.classList.add('selected');
+selectedOption = index;
+submitButton.disabled = false;
+}
+});
+
+if (userAnswers[questionIndex] === null) {
+selectedOption = null;
+submitButton.disabled = true;
+}
+
+updateProgress();
+}
+
+// Update progress display
+function updateProgress() {
+correctCountElement.textContent = correctAnswers.size;
+const progress = (correctAnswers.size / TOTAL_QUESTIONS) * 100;
+progressBar.style.width = `${progress}%`;
+}
+
+// Handle option selection
+function selectOption(e) {
+document.querySelectorAll('.option').forEach(option => {
+option.classList.remove('selected');
+});
+
+e.target.classList.add('selected');
+selectedOption = parseInt(e.target.dataset.index);
+submitButton.disabled = false;
+}
+
+// Skip the current question
+function skipQuestion() {
+currentQuestionIndex++;
+loadQuestion();
+}
+
+// Check the answer
+function checkAnswer() {
+let questionIndex = questionOrder[currentQuestionIndex];
+let questionData = quizQuestions[questionIndex];
+let correctAnswerIndex = questionData.correctAnswer;
+
+userAnswers[questionIndex] = selectedOption;
+currentAttemptAnswers[questionIndex] = selectedOption;
+
+currentAttemptDetails.answers[questionIndex] = {
+questionIndex: questionIndex,
+question: questionData.question,
+userAnswer: selectedOption,
+userAnswerText: questionData.options[selectedOption],
+correctAnswer: correctAnswerIndex,
+correctAnswerText: questionData.options[correctAnswerIndex],
+isCorrect: selectedOption === correctAnswerIndex,
+timestamp: new Date()
+};
+
+answeredQuestions.add(questionIndex);
+
+const isCorrect = selectedOption === correctAnswerIndex;
+
+if (isCorrect) {
+correctAnswers.add(questionIndex);
+feedbackElement.textContent = "Correct!";
+feedbackElement.className = "feedback success";
+} else {
+correctAnswers.delete(questionIndex);
+feedbackElement.textContent = "Incorrect. Please try again or skip to continue.";
+feedbackElement.className = "feedback error";
+}
+
+if (correctAnswers.size >= TOTAL_QUESTIONS) {
+setTimeout(() => {
+saveCurrentAttempt();
+showCompletionScreen(true);
+}, 2000);
+return;
+}
+
+if (answeredQuestions.size >= TOTAL_QUESTIONS && correctAnswers.size < TOTAL_QUESTIONS) {
+setTimeout(() => {
+saveCurrentAttempt();
+showCompletionScreen(false);
+}, 2000);
+return;
+}
+
+setTimeout(() => {
+currentQuestionIndex++;
+loadQuestion();
+}, 2000);
+}
+
+// Save the current attempt
+function saveCurrentAttempt() {
+currentAttemptDetails.endTime = new Date();
+currentAttemptDetails.score = correctAnswers.size;
+
+allAttemptsDetails.push(currentAttemptDetails);
+
+const incorrectAnswers = [];
+
+for (let i = 0; i < quizQuestions.length; i++) {
+if (currentAttemptAnswers[i] !== null && currentAttemptAnswers[i] !== quizQuestions[i].correctAnswer) {
+incorrectAnswers.push({
+questionIndex: i,
+question: quizQuestions[i].question,
+userAnswer: quizQuestions[i].options[currentAttemptAnswers[i]],
+correctAnswer: quizQuestions[i].options[quizQuestions[i].correctAnswer]
+});
+}
+}
+
+attemptHistory.push({
+attemptNumber: attemptCount,
+score: correctAnswers.size,
+incorrectAnswers: incorrectAnswers
+});
+
+attemptCount++;
+}
+
+// Show completion screen
+function showCompletionScreen(passed) {
+quizSection.classList.add('hidden');
+completionScreen.classList.remove('hidden');
+
+if (passed) {
+completionMessageElement.innerHTML = `
+<div class="perfect-score">🎉 Congratulations ${userName}! 🎉</div>
+<p>You have successfully completed the quiz with a perfect score of ${TOTAL_QUESTIONS}/${TOTAL_QUESTIONS}!</p>
+`;
+
+certificateSectionElement.classList.remove('hidden');
+certificateNameElement.textContent = userName;
+
+const today = new Date();
+completionDateElement.textContent = today.toLocaleDateString();
+
+displayAttemptsInfo();
+displayQuizResults();
+} else {
+completionMessageElement.innerHTML = `
+<div class="incomplete-score">Quiz Completed</div>
+<p>Hello ${userName}, you have answered all ${TOTAL_QUESTIONS} questions.</p>
+<p>Your score: ${correctAnswers.size}/${TOTAL_QUESTIONS}</p>
+<p><strong>You need a perfect score of ${TOTAL_QUESTIONS}/${TOTAL_QUESTIONS} to pass this quiz.</strong></p>
+<p>Please try again to achieve the required score.</p>
+`;
+
+const lastAttempt = attemptHistory[attemptHistory.length - 1];
+if (lastAttempt && lastAttempt.incorrectAnswers.length > 0) {
+let incorrectHtml = `<div class="incorrect-answers">
+<h3>Incorrect Answers:</h3>
+<ul>`;
+
+lastAttempt.incorrectAnswers.forEach(item => {
+incorrectHtml += `<li>
+<p><strong>Question ${item.questionIndex + 1}:</strong> ${item.question}</p>
+<p>Your answer: ${item.userAnswer}</p>
+<p>Correct answer: ${item.correctAnswer}</p>
+</li>`;
+});
+
+incorrectHtml += `</ul></div>`;
+completionMessageElement.innerHTML += incorrectHtml;
+}
+
+certificateSectionElement.classList.add('hidden');
+}
+}
+
+// Display attempts information
+function displayAttemptsInfo() {
+attemptsInfoElement.innerHTML = `<h3>Attempt Summary:</h3>`;
+
+if (attemptHistory.length === 1) {
+attemptsInfoElement.innerHTML += `<p>Congratulations! You passed on your first attempt with a perfect score of ${TOTAL_QUESTIONS}/${TOTAL_QUESTIONS}!</p>`;
+} else {
+attemptsInfoElement.innerHTML += `
+<p>You completed the quiz successfully on attempt #${attemptHistory.length} with a perfect score of ${TOTAL_QUESTIONS}/${TOTAL_QUESTIONS}.</p>
+<div class="attempt-history">
+<h4>Previous Attempts:</h4>
+`;
+
+for (let i = 0; i < attemptHistory.length - 1; i++) {
+const attempt = attemptHistory[i];
+attemptsInfoElement.innerHTML += `
+<div class="attempt-item">
+<p><strong>Attempt #${attempt.attemptNumber}:</strong> Score ${attempt.score}/${TOTAL_QUESTIONS}</p>
+<p>Incorrect answers: ${attempt.incorrectAnswers.length}</p>
+</div>
+`;
+}
+
+attemptsInfoElement.innerHTML += `</div>`;
+}
+}
+
+// Display quiz results
+function displayQuizResults() {
+quizResultsElement.innerHTML = '<h3>Quiz Results:</h3>';
+
+quizQuestions.forEach((question, index) => {
+const userAnswer = userAnswers[index];
+const correctAnswer = question.correctAnswer;
+const isCorrect = userAnswer === correctAnswer;
+
+const resultItem = document.createElement('div');
+resultItem.className = 'result-item';
+resultItem.innerHTML = `
+<p><strong>Question ${index + 1}:</strong> ${question.question}</p>
+<p><strong>Your answer:</strong> ${question.options[userAnswer]}</p>
+<p><strong>Status:</strong> <span style="color: ${isCorrect ? 'green' : 'red'}">${isCorrect ? 'Correct' : 'Incorrect'}</span></p>
+`;
+
+quizResultsElement.appendChild(resultItem);
+});
+}
+
+// Generate and download quiz report
+function downloadQuizReport() {
+let reportContent = `Quiz Report\n`;
+reportContent += `===============================================================\n\n`;
+reportContent += `Name: ${userName}\n`;
+reportContent += `Date: ${new Date().toLocaleDateString()}\n`;
+reportContent += `Final Score: ${TOTAL_QUESTIONS}/${TOTAL_QUESTIONS}\n`;
+reportContent += `Number of Attempts: ${attemptHistory.length}\n\n`;
+
+reportContent += `ATTEMPT HISTORY\n`;
+reportContent += `===============\n\n`;
+
+allAttemptsDetails.forEach((attempt) => {
+reportContent += `Attempt #${attempt.attemptNumber}\n`;
+reportContent += `Date: ${attempt.startTime.toLocaleDateString()}\n`;
+reportContent += `Time Started: ${attempt.startTime.toLocaleTimeString()}\n`;
+reportContent += `Time Completed: ${attempt.endTime.toLocaleTimeString()}\n`;
+reportContent += `Score: ${attempt.score}/${TOTAL_QUESTIONS}\n\n`;
+
+reportContent += `Answers for Attempt #${attempt.attemptNumber}:\n`;
+reportContent += `----------------------------\n`;
+
+const sortedAnswers = [...attempt.answers].filter(a => a).sort((a, b) => a.questionIndex - b.questionIndex);
+
+sortedAnswers.forEach(answer => {
+reportContent += `Question ${answer.questionIndex + 1}: ${answer.question}\n`;
+reportContent += `Your Answer: ${answer.userAnswerText}\n`;
+reportContent += `Correct Answer: ${answer.correctAnswerText}\n`;
+reportContent += `Status: ${answer.isCorrect ? 'Correct' : 'Incorrect'}\n\n`;
+});
+
+reportContent += `\n`;
+});
+
+reportContent += `FINAL QUIZ RESULTS\n`;
+reportContent += `=================\n\n`;
+
+quizQuestions.forEach((question, index) => {
+const lastAttempt = allAttemptsDetails[allAttemptsDetails.length - 1];
+const answer = lastAttempt.answers[index];
+
+if (answer) {
+reportContent += `Question ${index + 1}: ${question.question}\n`;
+reportContent += `Your Answer: ${question.options[answer.userAnswer]}\n`;
+reportContent += `Correct Answer: ${question.options[question.correctAnswer]}\n`;
+reportContent += `Status: ${answer.isCorrect ? 'Correct' : 'Incorrect'}\n\n`;
+}
+});
+
+const blob = new Blob([reportContent], { type: 'text/plain' });
+const url = URL.createObjectURL(blob);
+const a = document.createElement('a');
+a.href = url;
+a.download = `${userName.replace(/\s+/g, '_')}_Quiz_Report_${new Date().toISOString().slice(0,10)}.txt`;
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+URL.revokeObjectURL(url);
+}
+
+// Restart the quiz
+function restartQuiz() {
+currentQuestionIndex = 0;
+correctAnswers = new Set();
+answeredQuestions = new Set();
+selectedOption = null;
+userAnswers = Array(TOTAL_QUESTIONS).fill(null);
+currentAttemptAnswers = Array(TOTAL_QUESTIONS).fill(null);
+
+completionScreen.classList.add('hidden');
+welcomeScreen.classList.remove('hidden');
+
+userNameInput.value = '';
+}
+
+// Start the quiz
+initQuiz();
+</script>
+</body>
+</html>
